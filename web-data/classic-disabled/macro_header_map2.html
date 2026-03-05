@@ -1,0 +1,106 @@
+<?php	
+	if(isset($_SESSION)==FALSE) {
+		$na_center = '';
+		$na_column_marker = 'map.setCenter(new google.maps.LatLng(54.4805, -106.8615), 2, G_SATELLITE_MAP);';
+		$nz_center = '';
+		$nz_column_marker = 'map.setCenter(new google.maps.LatLng(-42.0405, 172.435), 4, G_SATELLITE_MAP);';
+		$ds_center = '';
+		$ds_column_marker = 'map.setCenter(new google.maps.LatLng(0, -30), 1, G_SATELLITE_MAP);';
+		session_start();
+	} else {
+		$na_center = $_SESSION['na_center'];
+		$na_column_marker = $_SESSION['na_column_marker'];
+		$nz_center = $_SESSION['nz_center'];
+		$nz_column_marker = $_SESSION['nz_column_marker'];
+		$ds_center = $_SESSION['ds_center'];
+		$ds_column_marker = $_SESSION['ds_column_marker'];
+		$cb_center = $_SESSION['cb_center'];
+		$cb_column_marker = $_SESSION['cb_column_marker'];
+		$au_center = $_SESSION['au_center'];
+		$au_column_marker = $_SESSION['au_column_marker'];
+	}
+
+	if ($_SERVER['SERVER_NAME']=='macrostrat.org') $map_key='ABQIAAAAi2Sq-tBPJ13Y159dwtznDhR_LnDJL-24n92fJvxhV2kMORvJ2xQDUGrRTMsSPHV5K0Fey-bR-JT_PA';
+	else if ($_SERVER['SERVER_NAME']=='macrostrat.geology.wisc.edu') $map_key='ABQIAAAAi2Sq-tBPJ13Y159dwtznDhRtRCmk2jiCZgQrdD8Pu192wEe-qRRoRuS6blqSUH3N2T4NbbAc2teWJw';
+	else if ($_SERVER['SERVER_NAME']=='testmacrostrat.geology.wisc.edu') $map_key='ABQIAAAAi2Sq-tBPJ13Y159dwtznDhSyNIofe1Q0AL00-FbeWpg7grggOhT0ffEAzuEJkYUnGJXRpNI9Xy2uVg';
+	else if ($_SERVER['SERVER_NAME']=='localhost') $map_key='ABQIAAAAi2Sq-tBPJ13Y159dwtznDhSyNIofe1Q0AL00-FbeWpg7grggOhT0ffEAzuEJkYUnGJXRpNI9Xy2uVg';
+		
+?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+
+	<head>
+		<LINK REL="stylesheet" TYPE="text/css" HREF="macrostrat.css">
+		<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+		<title>Macrostrat</title>
+		<script src="scripts/cycle.js" type="text/javascript" charset="utf-8"></script>
+		<!-- Googel Maps scripts  -->
+		<?php echo '<script type="text/javascript" src="http://www.google.com/jsapi?key='.$map_key.'"></script>';?>
+		<script type="text/javascript">google.load("maps", "2");</script>
+		<script src="scripts/mapiconmaker.js" type="text/javascript"></script>
+		<script type="text/javascript">	
+
+			function initialize() {
+				// North America mini map
+				var map_na = new GMap2(document.getElementById("map_na"), {mapTypes:[G_SATELLITE_MAP,G_PHYSICAL_MAP,G_NORMAL_MAP]});
+				<?php echo $na_center;?>
+				map_na.addControl(new GSmallZoomControl3D()); // adds directin controller
+				map_na.addControl(new GMapTypeControl()); // adds menu bar at top left with 'map', 'sattelite', etc.
+				<?php echo $na_column_marker;?>
+				
+				// New Zealand mini map
+				var map_nz = new GMap2(document.getElementById("map_nz"), {mapTypes:[G_SATELLITE_MAP,G_PHYSICAL_MAP,G_NORMAL_MAP]});
+				<?php echo $nz_center;?>
+				map_nz.addControl(new GSmallZoomControl3D()); // adds directin controller
+				map_nz.addControl(new GMapTypeControl()); // adds menu bar at top left with 'map', 'sattelite', etc.
+				<?php echo $nz_column_marker;?>
+				
+				// Deep Sea mini map
+				var map_ds = new GMap2(document.getElementById("map_ds"), {mapTypes:[G_SATELLITE_MAP,G_PHYSICAL_MAP,G_NORMAL_MAP]});
+				<?php echo $ds_center;?>
+				map_ds.addControl(new GSmallZoomControl3D()); // adds directin controller
+				map_ds.addControl(new GMapTypeControl()); // adds menu bar at top left with 'map', 'sattelite', etc.
+				<?php echo $ds_column_marker;?>
+				
+				// Caribbean mini map
+				var map_cb = new GMap2(document.getElementById("map_cb"), {mapTypes:[G_SATELLITE_MAP,G_PHYSICAL_MAP,G_NORMAL_MAP]});
+				<?php echo $cb_center;?>
+				map_cb.addControl(new GSmallZoomControl3D()); // adds directin controller
+				map_cb.addControl(new GMapTypeControl()); // adds menu bar at top left with 'map', 'sattelite', etc.
+				<?php echo $cb_column_marker;?>
+				
+				// Australia mini map
+				var map_au = new GMap2(document.getElementById("map_au"), {mapTypes:[G_SATELLITE_MAP,G_PHYSICAL_MAP,G_NORMAL_MAP]});
+				<?php echo $au_center;?>
+				map_au.addControl(new GSmallZoomControl3D()); // adds directin controller
+				map_au.addControl(new GMapTypeControl()); // adds menu bar at top left with 'map', 'sattelite', etc.
+				<?php echo $au_column_marker;?>
+			}
+			google.setOnLoadCallback(initialize);
+		</script>
+	</head>
+	
+	<body onload="initialize()" onunlaod="GUnload">
+	
+	<!-- Top Menu Bar -->
+		<div class="menu">
+			<table>
+				<col id="menu1"><col id="menu2"><col id="menu2"><col id="menu2"><col id="menu2"><col id="menu2"><col id="menu2"><col id="menu2"><col id="menu3">
+				<tr>
+					<td id=icon><a style='border-style: none;' href="index.php"><img src="images/icon.png"></a></td>
+					<td><a href="about.php">About</a></td>
+					<td><a href="database.php">Database</a></td>
+					<td><a href="projects.php">Projects</a></td>
+					<td><a href="publications.php">Downloads</a></td>
+					<td><a href="search_form.php">Advanced Search</a></td>
+					<td><a href="analysis_form.php">Data Analysis</a></td>
+					<td><a href="login.php">Login</a></td>
+					<td>
+						<form action='search.php' method='post' name='header_search_form'>
+							Quick Search: <input type='text' name='header_search' size=12 />
+						</form>
+					</td>
+				</tr>
+			</table>
+		</div>

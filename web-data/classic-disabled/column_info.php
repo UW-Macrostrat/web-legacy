@@ -1,0 +1,110 @@
+<?php
+	require('../../Includes/macro_incl/directoryinfo.php');
+	require('connect.php');
+	include('macro_functions.php');
+	session_start();
+?>
+
+<?php
+	//error_reporting(E_ALL);
+	
+	if(isset($_GET['col_id'])) {
+		// get unit id
+		$column_id = (int) strip_tags($_GET['col_id']);
+		$column_id = mysqli_escape_string($connect_macrostrat,$column_id);
+		
+		// check if column_id is in units table
+		$q = "SELECT id FROM cols WHERE id=$column_id";
+		if(mysqli_num_rows(mysqli_query($connect_macrostrat, $q))==0) {
+			$_SESSION['error'] = "Column id not found";
+			page_top();
+			redirect_page(0, 'error', ''); 
+			page_bottom();
+			exit;
+		}
+		
+		list($polygons, $center, $matched_collections) = draw_poly($column_id, 'c');
+		$_SESSION['polygons'] = $polygons;
+		$_SESSION['center'] = $center;
+		$_SESSION['matched_collections'] = $matched_collections;
+			
+		// get column information
+		$q = "SELECT cols.id, col, col_name, col_area, col_group, count(distinct occurrences.collection_no) n_collections, count(distinct units.id) n_units,
+		count(distinct section_id) n_sections, count(distinct taxon_no) n_taxa, count(distinct occurrence_no) n_occur, project FROM units
+		INNER JOIN cols ON cols.id=units.col_id
+		INNER JOIN col_groups ON col_group_id=col_groups.id
+		INNER JOIN projects ON projects.id=project_id
+		LEFT OUTER JOIN pbdb_matches ON units.id=unit_id AND pbdb_matches.release_date<=now()
+		LEFT OUTER JOIN pbdb.occurrences ON pbdb_matches.collection_no=occurrences.collection_no
+		WHERE cols.id=".$column_id." AND status_code LIKE 'active'";
+		$col_info = mysqli_fetch_assoc(mysqli_query($connect_macrostrat, $q));
+		$n_units = $col_info['n_units'];
+		$_SESSION['project'] = array("'".$col_info['project']."'");
+		make_proj_map($_SESSION['project']);
+		
+		// get unit ids for column
+		$q = "SELECT units.id FROM units WHERE col_id=$column_id";
+		$units = mysqli_query($connect_macrostrat, $q);
+		while($result=mysqli_fetch_assoc($units)) $unit_id[] = $result['id'];
+		mysqli_free_result($units);
+		
+		// load header
+		require_once('macro_header_map.html');
+		echo "<div class=main>";
+			if(isset($_SESSION['project'])) {
+				echo "<div class=col_header>
+					<h2>".$col_info['col_name']." (<small>".$col_info['col_group']." ".number_format($col_info['col'])."</small>)</h2>
+				</div>
+				
+				<div class=proj_icon>
+					<img src='images/proj_icon.png'>
+				</div>";
+			} else {
+				echo "<h2>".$col_info['col_name']."</h2><h3 id=center>".$col_info['col_group']." column ".number_format($col_info['col'])."</h3>";
+			}
+				echo "<div id=info_wrapper>
+				<div id=map style='width: 700px; height: 450px;'></div>";			
+				
+				// unit info bar codes
+				echo "<div class=bar_code>";
+					bar_codes($column_id, 'c');
+				echo "</div>";
+				
+				// unit stats
+				echo "<div class=col_stat>
+					<h3>Summary Statistics</h3>
+					<table>
+						<tr><td id=stat_left>".number_format($col_info['col_area'])."</td><td id=stat_right>Area (km<sup>2</sup>)</td></tr>
+						<tr><td id=stat_left>".number_format($col_info['n_units'])."</td><td id=stat_right>Units</td></tr>
+						<tr><td id=stat_left>".number_format($col_info['n_sections'])."</td><td id=stat_right>Gap-Bound Packages</td></tr>
+						<tr><td id=stat_left>".number_format($col_info['n_collections'])."</td><td id=stat_right>Fossil Collections</td></tr>
+						<tr><td id=stat_left>".number_format($col_info['n_occur'])."</td><td id=stat_right>Fossil Occurrences</td></tr>
+						<tr><td id=stat_left>".number_format($col_info['n_taxa'])."</td><td id=stat_right>Fossil Taxa</td></tr>
+					</table>
+				</div>
+			</div>";
+				
+			info_time_scale($unit_id);
+				
+			echo "<div id=clear></div>";
+			
+			
+			// PLOT COLUMN
+			// get top position for each section and div height
+			$unit_scaler = 1.5; 
+	
+			echo "<div class=short_box><h2>Stratigraphic Column</h2></div>
+			<div style='position: relative; margin-top: -100px;'>";
+				$ch = render_column($column_id, $unit_scaler);
+			echo "</div><div style='height: ".($ch*$unit_scaler)."em;'></div>";
+	} else {
+		redirect_page(0, 'search_form', ''); 
+		page_bottom();
+		exit;
+	}
+?>
+
+<?php 
+	require_once('macro_footer.html');
+	exit();
+?>

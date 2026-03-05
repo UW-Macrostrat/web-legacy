@@ -1,0 +1,177 @@
+Body {font-family: Myriad, Optima, Arial, Helvetica, 'Lucida Grande', 'Gill Sans', sans-serif; 
+	font-weight: normal; color: #222222; width: 1000px; vertical-align: top;}
+
+A:link {text-decoration: none;}
+A:visited {text-decoration: none;}
+A:hover {text-decoration: none;}
+
+TABLE {border-collapse: collapse; border-style: none; margin: 10px;}
+SPAN {display:inline-block; margin:0px; padding:0px;}
+
+STRONG {font-weight: bold;}
+EM {font-style: italic; font-weight: normal; font-size: normal;}
+H1 {text-align: center; padding: 2px 0px 0px 0px; margin: 2px 0px;}
+H2 {text-align: center; margin: 5px 5px; padding: 0px;}
+H3 {text-align: left; padding: 5px 0px; margin: 0px}
+
+IMG {display: inline; padding: 0px 5px; border-style: none; vertical-align: middle;}
+
+P {margin: 5px; padding:5px;}
+#center {text-align: center;}
+#left {text-align: left;}
+#right {text-align: right;}
+#hang_indent {text-indent: -20px;}
+#top {vertical-align: top; margin: 0 0.2px; padding: 0;}
+#middle {vertical-align: middle; margin: 0 0.2px; padding: 0;}
+#bottom {vertical-align: bottom; margin: 0 0.2px; padding: 0;}
+#header {font-weight: bold; background-color: #727272;}
+#vertical {writing-mode: tb-rl; filter: flipv fliph;}
+
+.gallerycontent{float: left;}
+
+DIV#clear {clear:both;}
+
+.menu {background-image: url('images/menu_box.gif'); background-repeat: no-repeat; height: 35px; line-height: 25px; font-size:0.75em; border-collapse: collapse; border-style: none;}
+.menu TABLE {border-style: none; border-spacing: 0; border-collapse: collapse; height: 35px; margin: 0;}
+.menu TD {border-style: none; padding: 0px; text-align: center; vertical-align: middle;}
+.menu TD A {display: block; height: 75%; text-decoration: none; color: #000000;}
+.menu A:link {color: inherit; padding:0px 5px; border-left: solid; border-color: #000000; border-width: thin; }
+.menu A:visited {color: inherit; padding:0px 5px; border-left: solid; border-color: #000000; border-width: thin; }
+.menu TD A:hover {background-color: #FFFFFF; color: #000000; opacity: 0.7;}
+#icon A:hover {background: none; opacity: 1;}
+
+col#menu1 {width: 44px; border-style: none; text-align: center;}
+col#menu2 {width:109px; text-align: center;}
+col#menu3 {width: 193px; text-align: center;}
+col#w_half {width: 500px; text-align: center;}
+col#foot {width: 125px; text-align: center;}
+
+.search_form{margin: 10px 40px;}
+.search_form DIV {margin: 5px 20px;}
+.search_form TABLE {margin: 5px;}
+.search_form TD {padding-left:10px;}
+
+.lith_form {width: 400px; margin:0px; padding: 0px; border: solid thin; border-color:black;}
+DIV.lith_form {margin: 20px 10px 0px 10px; padding: 0px;}
+.lith_form TABLE {margin: 5px;}
+.lith_form TD {margin:5px 0px 5px 20px;}
+
+
+.form_info DIV A {display: block;}
+.form_info TD A {display: block;}
+.form_info A:hover {cursor:help;}
+
+tr.att_header TD {padding-top:10px;}
+
+#personnel {text-align: center; margin: 0 auto;}
+#personnel TABLE {border-style: none; border-collapse: separate; border-spacing: 2px 0px; padding: 10px 40px; margin: 0px auto;}
+#personnel TD {border-style: solid; border-width: thin; background-color: #FFFFFF;}
+
+#units {border-style: none; padding: 10px;}
+
+.main {background-image: url('images/large_box.gif'); background-repeat: no-repeat;  border: none; }
+#map {float: left; width: 600px; height: 550px; border: solid thin; margin: 20px 10px 0px 10px;}
+#map2, #map3 {float: left; width: 323px; height: 275; border: none; margin: 0px 5px;}
+#bubble {font-size: 0.70em; width:500px;}
+#col_stat {border-style: none; margin: 20px 0px 0px 10px;  float: left; font-size: 0.9em;}
+#col_stat TD {padding-right: 8px;}
+#col_rend {width: 308px; border-style: none; margin: 20px 0px 0px 10px;  float: left;}
+#time_units {float: left; font-size: 0.8em; border-style: none; }
+#time_units A:link {color: inherit;}
+#time_units A:visited {color: inherit;}
+#units TD {padding:0; margin:0; padding: 0px 5px 0px 5px; border-style:solid; border-width: thin; border-color: #000000; border-spacing: 0px;}
+#fossils {margin: 0px auto; font-size: 1em;}
+#fossils TD {padding:0; margin:0; padding: 0px 5px 0px 5px; border-style:none; height:30px; border-spacing: 0px;}
+#unit_list {font-size: 0.8em;}
+
+.short_box{background-image: url('images/short_box.gif'); background-repeat: no-repeat; width: 1000px; height: 10em; position: relative; margin-top: 8px; padding-top: 5px;}
+
+#sub_row{border-bottom:solid thin; position: relative; width: 1000px; margin: 0; padding: 0;}
+#strat_column{border-style:none; position: relative; width: 400px; margin: 0px;}
+#period_column{font-size:0.8em; font-weight: bold; text-align:center; background-color: #FFFFFF; width: 7%; position: absolute; left: 3%; border: solid thin;}
+#ts_column{font-size:0.8em; text-align:center; font-weight: normal; background-color: #FFFFFF; width: 25%; position: absolute; left: 10%; border: solid thin;}
+#unit_column{font-size:0.8em; font-weight: normal; text-align:center; vertical-align: baseline; width: 50%; position: absolute; left: 35%; border: solid thin; border-color:#000000;}
+#unit_column DIV A {display: block; height: 100%; text-decoration: none;}
+#ts_col DIV A {display: block; height: 100%; text-decoration: none;}
+#pbdb_indicator {float: right; margin-right: 3px;}
+
+.col_header{width: 700px; float:left; padding: 5px 0px 0px 5px;}
+.proj_icon{width: 200px; float:right; margin: 5px 25px 0px 0px;}
+
+#ts_info {position: absolute; left: 15%; font-size:0.75em; text-align:center; font-weight: normal; background-color: #FFFFFF; border: solid thin; width: 80%;}
+#ts_period {position: absolute; left: 0%; font-size:0.75em; text-align:center; font-weight: bold; background-color: #FFFFFF; border: solid thin; width: 15%;} 
+	
+#rotate {display: block; -webkit-transform: rotate(-90deg); -moz-transform: rotate(-90deg);}
+    
+#unit_info {margin:0px 0px 20px 0px; padding: 0px 20px; border-style: none;}
+#unit_info TD {padding:0px 14px 0px 0px;}
+#unit_info TABLE {margin:0;}
+
+#col_view {margin: 20px 5px 0px 0px; float: left; position: relative; width: 250px;}
+.col_stat {border-style: none; margin: 20px 0px 20px 5px; padding-left: 5px; float: left; width:245px; background-image: url('images/stats_box.gif'); background-repeat: no-repeat;}
+#stat_left {padding: 0px 5px; text-align: right;}
+#stat_right {padding: 0px 5px 0px 5px;}
+.bar_code {margin: 20px 5px 20px 0px; padding-left: 5px; float: left; width: 440px; background-image: url('images/attributes_box.gif'); background-repeat: no-repeat;}
+.bar_code_wide {margin: 20px 5px 20px 0px; padding-left: 5px; float: none; width: 1000px; background-image: url('images/short_box.gif'); background-repeat: no-repeat;}
+#info_wrapper {float: left; width: 725px; margin: 0;}
+
+#col_stats {margin: 20px auto 60px auto; border: none; text-align: center; font-weight: bold; font-size: 1.1em; height: 40px;}
+#bar_code {margin: 0 auto; float:left; border: solid thin; height: 30px; cursor:help;}
+#bar_code DIV A {display: block; height: 100%; text-decoration: none;}
+
+.strat_hierarchy {margin: 10px 0px; background-image: url('images/short_box.gif'); background-repeat: no-repeat;}
+.strat_hierarchy TABLE {margin: 20px auto; border: solid thin; font-size: 0.7em; background-color: #FFFFFF; background-image: none;}
+.strat_hierarchy TD, TH {padding:5px; border: solid thin; background-image: none;}
+.strat_hierarchy TH A {display: block; height: 100%; text-decoration: none; color: #000000;}
+
+P.int_name {width: 195px; height:inherit; text-align: left; margin: 0px 0px 0px 5px; padding: 0; float:left;}
+P.int_age  {width: 45px; height:inherit; text-align: right; margin: 0px 5px 0px 0px; padding: 0; float:right; font-size:75%;}
+.time_scale {width:250px; padding:0px; margin:0px;}
+.time_scale TABLE {padding:0; margin:0;}
+.time_scale TD {background-color:#FFFFFF; border: solid thin; height: 30px; padding:0px; margin:0px;}
+.time_scale A {display: block; height:100%; text-decoration: none; color: #000000; margin:0; padding:0;}
+.time_scale A:link {color: inherit;}
+.time_scale A:visited {color: inherit;}
+.time_scale A:hover {background-color:#FF5555; color:inherit;}
+
+.period_name {width: 171; text-align: left; margin: 5px 0px 0px 5px; padding: inherit; float:left;}
+
+.db_stats {height: 35px; margin: 10px 0px; padding: 20px 20px 0px 20px; vertical-align: middle; background-image: url('images/thin_box.gif'); background-repeat: no-repeat; margin-bottom: 10px;}
+.db_stats TD {padding: 5px 20px 5px 40px;}
+.short_bg {background-image: url('images/medium_box.gif'); background-repeat: no-repeat; border: none;}
+.thin_bg {background-image: url('images/thin_box.gif'); background-repeat: no-repeat; border: none;}
+
+.pubs {float:left; width:495px; height: 175px; background-image: url('images/half_box.gif'); background-repeat: no-repeat; margin-bottom: 10px;}
+.pubs P {font-size: 0.9em; text-indent: -20px; padding-left: 20px;}
+
+#pub_page {text-indent: -20px; margin: 15px 50px;}
+
+.fund {float:right; width:495px; height: 175px; background-image: url('images/half_box.gif'); background-repeat: no-repeat; margin-bottom: 10px;}
+#fund_capt {text-align: center; font-size: 0.75em;}
+.fund TD {padding: 0px 15px;}
+
+#nsf_disclaimer {float: left; height: 100px; margin: 10px 0px; padding: 20px 20px 0px 20px; vertical-align: middle; background-image: url('images/thin_box.gif'); background-repeat: no-repeat; margin-bottom: 10px;}
+
+.footer {background-color: #FFFFFF; text-align: center; font-size: 0.75em; margin: 0px auto; padding: 20px;}
+
+#search_string {margin: 0px 0px -15px 10px;}
+
+#name_select {padding: 0px 5px; font-weight: bold;}
+
+#db_box {background-image: url('images/quarter_box.gif'); background-repeat: no-repeat; float: left; width: 240px; margin: 10px 5px; padding: 0px;}
+#db_box H3 {margin: 5px 5px 10px 5px; padding: 0px;}
+#db_box DIV {padding: 0px 5px;}
+#db_box IMG {display: block; margin: 10px auto;}
+
+.third {width: 333px; margin:10px auto; float: left;}
+.proj_box {background-image: url('images/third_box.gif'); background-repeat: no-repeat; float: left; width: 323px; margin: 30px 5px 5px 5px; padding: 0px;}
+.proj_box H3 {margin: 5px 5px 10px 5px; padding: 0px;}
+.proj_box DIV {padding: 0px 5px; margin: 0px auto; text-align: left;}
+.proj_box IMG {display: block; margin: 10px auto;}
+
+#about {margin: 10px; vertical-align: middle;}
+#about IMG {padding:10px; vertical-align: middle;}
+#about H3 {padding: 5px 10px;}
+#about P {padding-top: 0px; padding-bottom: 20px; color: #414141;}
+#f_right {float: right; margin-left: 25px;}
+#f_left {float: left; margin-right: 25px;}

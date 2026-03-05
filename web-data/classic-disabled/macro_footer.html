@@ -1,0 +1,34 @@
+			<div id=clear></div>
+			
+			<div class=menu>
+				<table>
+					<col id=w_half><col id=foot><col id=foot><col id=foot><col id=foot>
+					<tr>
+						<td style='text-align: left;'><a style='border-style: none;' href="contact.php">Request a user account for additional functionality, or leave a comment</a></td>
+						<td><a href="site_map.php">Site Map</a></td>
+						<td><a href="time_scale.php">Timescale</a></td>
+						<td><a href="publications.php">Publications</a></td>
+						<td><a href="contact.php">Contact Us</a></td>
+					</tr>
+				</table>
+			</div>
+			
+			<div class=footer>
+				Designed and Implemented by Shanan E. Peters &amp; Noel A. Heim <a href="http://www.wisc.edu/"  target=blank><img src="images/UW_logo.gif"></a>
+			</div>
+			<?php 
+				if($track_page==1 && ($_SERVER['SERVER_NAME']=='macrostrat.geology.wisc.edu' || $_SERVER['SERVER_NAME']=='macrostrat.org')) {
+					echo '<script type="text/javascript">
+						var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+						document.write(unescape("%3Cscript src=\'" + gaJsHost + "google-analytics.com/ga.js\' type=\'text/javascript\'%3E%3C/script%3E"));
+						</script>
+						<script type="text/javascript">
+						try {
+						var pageTracker = _gat._getTracker("UA-4894381-4");
+						pageTracker._trackPageview();
+						} catch(err) {}
+					</script>';
+				}
+			?>
+	</body>
+</html>

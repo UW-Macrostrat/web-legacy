@@ -1,0 +1,16 @@
+# Caddyfile to serve Macrostrat legacy frontend from a compiled directory
+# of dist files.
+
+:80 {
+    root * /usr/share/caddy
+    file_server
+
+    # Rewrite /map to /map/index.html to serve the frontend application
+    handle_path /map* {
+        # Set a new root specifically for this handler
+        root * /usr/share/caddy/map
+        # Try files within this new root, falling back to its index.html for SPAs
+        try_files {path} /index.html
+        file_server
+    }
+}

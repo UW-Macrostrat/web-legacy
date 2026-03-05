@@ -1,0 +1,38 @@
+<?php	
+	if(isset($_SESSION)==FALSE) {
+		session_start();
+	}
+?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+
+	<head>
+		<LINK REL="stylesheet" TYPE="text/css" HREF="macrostrat.css">
+		<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+		<title>Macrostrat</title>
+	</head>
+	
+	<body>
+	
+	<!-- Top Menu Bar -->
+		<div class=menu>
+			<table>
+				<col id=menu1><col id=menu2><col id=menu2><col id=menu2><col id=menu2><col id=menu2><col id=menu2><col id=menu2><col id=menu3>
+				<tr>
+					<td id=icon><a style='border-style: none;' href="index.php"><img src="images/icon.png"></a></td>
+					<td><a href="about.php">About</a></td>
+					<td><a href="database.php">Database</a></td>
+					<td><a href="projects.php">Projects</a></td>
+					<td><a href="publications.php">Downloads</a></td>
+					<td><a href="search_form.php">Advanced Search</a></td>
+					<td><a href="analysis_form.php">Data Analysis</a></td>
+					<td><a href="login.php">Login</a></td>
+					<td>
+						<form action='search.php' method='post' name='header_search_form'>
+							Quick Search: <input type='text' name='header_search' size=12 />
+						</form>
+					</td>
+				</tr>
+			</table>
+		</div>

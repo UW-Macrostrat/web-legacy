@@ -1,0 +1,3 @@
+User-agent: Google
+Allow: /
+Sitemap: https://macrostrat.org/sitemap.xml
