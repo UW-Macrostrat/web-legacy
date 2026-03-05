@@ -6,7 +6,7 @@ ifneq (,$(wildcard ./.env))
 endif
 
 img = hub.opensciencegrid.org/macrostrat/web-legacy
-version = 1.0.0
+version = 1.0.1
 
 tag = $(img):$(version)
 
@@ -30,5 +30,5 @@ publish:
 		exit 1; \
 	fi
 	docker build -t $(tag) .
-	docker push $(tag)
+	docker buildx build --platform linux/amd64,linux/arm64 -t $(tag) --push .
 	git tag -a v$(version) -m "Release version $(version)"
