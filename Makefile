@@ -6,7 +6,7 @@ ifneq (,$(wildcard ./.env))
 endif
 
 img = hub.opensciencegrid.org/macrostrat/web-legacy
-version = 1.0.2
+version = 1.0.3
 
 tag = $(img):$(version)
 
@@ -16,7 +16,7 @@ HTTP_PORT ?= 5200
 # Test with v2 domain
 all:
 	docker build -t $(tag) .
-	# Load env vars from .env file
+	echo "Running on https://localhost:$(HTTP_PORT)"
 	docker run -it --rm \
 		-e MACROSTRAT_DOMAIN \
 		-e MACROSTRAT_TILESERVER_DOMAIN \

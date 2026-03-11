@@ -7,7 +7,7 @@
 
     handle /api* {
       # Reroute API requests to the backend server
-      reverse_proxy ${MACROSTRAT_DOMAIN}
+      reverse_proxy {$MACROSTRAT_DOMAIN}
     }
 
     # Rewrite /map to /map/index.html to serve the frontend application
