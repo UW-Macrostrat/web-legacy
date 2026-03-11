@@ -6,7 +6,7 @@ ifneq (,$(wildcard ./.env))
 endif
 
 img = hub.opensciencegrid.org/macrostrat/web-legacy
-version = 1.0.1
+version = 1.0.2
 
 tag = $(img):$(version)
 
